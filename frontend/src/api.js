@@ -31,7 +31,7 @@ const request = async (path, { method = "GET", body } = {}) => {
       body: body && !isForm ? JSON.stringify(body) : body,
     });
   } catch {
-    throw new Error("Can't reach the server. Please check your internet and try again");
+    throw new Error("That didn't work. Please try again in a moment");
   }
 
   const data = await response.json().catch(() => ({}));

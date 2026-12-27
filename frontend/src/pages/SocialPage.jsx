@@ -26,14 +26,14 @@ export default function SocialPage() {
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSlow, setIsSlow] = useState(false);
-  const [loadError, setLoadError] = useState("");
+  const [hasLoadError, setHasLoadError] = useState(false);
   const [message, setMessage] = useState("");
   const latestRequest = useRef(0);
 
   const loadPosts = useCallback(async (pageToLoad, sortBy) => {
     const requestNumber = ++latestRequest.current;
     setIsLoading(true);
-    setLoadError("");
+    setHasLoadError(false);
 
     try {
       const data = await getPosts(pageToLoad, sortBy);
@@ -47,8 +47,8 @@ export default function SocialPage() {
       });
       setPage(pageToLoad);
       setHasMore(data.hasMore);
-    } catch (err) {
-      if (requestNumber === latestRequest.current) setLoadError(err.message);
+    } catch {
+      if (requestNumber === latestRequest.current) setHasLoadError(true);
     } finally {
       if (requestNumber === latestRequest.current) setIsLoading(false);
     }
@@ -123,27 +123,29 @@ export default function SocialPage() {
             </>
           )}
 
-          {loadError && (
-            <Alert
-              severity="error"
-              action={
-                <Button color="inherit" onClick={() => loadPosts(posts.length ? page + 1 : 1, sort)}>
-                  Try again
-                </Button>
-              }
-            >
-              {loadError}
-            </Alert>
+          {hasLoadError && (
+            <Box sx={{ textAlign: "center", py: 4 }}>
+              <Typography sx={{ color: "text.secondary", mb: 1.5 }}>
+                Posts are taking a little longer to load.
+              </Typography>
+              <Button
+                variant="outlined"
+                onClick={() => loadPosts(posts.length ? page + 1 : 1, sort)}
+                sx={{ color: "primary.light" }}
+              >
+                Load posts
+              </Button>
+            </Box>
           )}
 
-          {!isLoading && !loadError && posts.length === 0 && (
+          {!isLoading && !hasLoadError && posts.length === 0 && (
             <Box sx={{ textAlign: "center", py: 5 }}>
               <Typography variant="h2">No posts yet</Typography>
               <Typography sx={{ color: "text.secondary" }}>Be the first to share something.</Typography>
             </Box>
           )}
 
-          {hasMore && !isLoading && !loadError && (
+          {hasMore && !isLoading && !hasLoadError && (
             <Button variant="outlined" onClick={() => loadPosts(page + 1, sort)} sx={{ color: "primary.light" }}>
               Load more posts
             </Button>
