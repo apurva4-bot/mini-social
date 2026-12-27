@@ -88,7 +88,7 @@ export default function PostCard({ post, onChange, onError, onNeedLogin }) {
           src={imageLink(post.imageUrl)}
           alt={`Photo shared by ${post.username}`}
           loading="lazy"
-          sx={{ display: "block", width: "100%", minHeight: 120, maxHeight: 520, objectFit: "contain", bgcolor: "#060a14" }}
+          sx={{ display: "block", width: "100%", minHeight: 120, maxHeight: 520, objectFit: "contain", bgcolor: "background.photo" }}
         />
       )}
 

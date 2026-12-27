@@ -35,7 +35,7 @@ export default function CommentSection({ comments, onAdd }) {
       {comments.map((comment) => (
         <Box key={comment._id} sx={{ display: "flex", gap: 1.25, mb: 1.5 }}>
           <UserAvatar username={comment.username} size={32} />
-          <Box sx={{ minWidth: 0, flexGrow: 1, bgcolor: "#172036", borderRadius: 3, px: 1.5, py: 1 }}>
+          <Box sx={{ minWidth: 0, flexGrow: 1, bgcolor: "background.raised", borderRadius: 3, px: 1.5, py: 1 }}>
             <Typography variant="body2" sx={{ fontWeight: 700 }}>
               {comment.username}
               <Box component="span" sx={{ color: "text.secondary", fontWeight: 400, ml: 1 }}>

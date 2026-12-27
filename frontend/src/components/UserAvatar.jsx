@@ -1,6 +1,6 @@
 import Avatar from "@mui/material/Avatar";
 
-const colors = ["#c2410c", "#7c3aed", "#0f766e", "#be185d", "#1d4ed8", "#a16207"];
+const colors = ["#b4532a", "#4d7a3a", "#1f7a6c", "#a8405a", "#8a6a1f", "#7a5a48"];
 
 // Shows the first letter of the name. The same user always gets the same colour.
 export default function UserAvatar({ username, size = 44 }) {

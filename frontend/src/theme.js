@@ -4,11 +4,16 @@ import { createTheme } from "@mui/material/styles";
 const theme = createTheme({
   palette: {
     mode: "dark",
-    primary: { main: "#1d6ff2", light: "#5c9dff", contrastText: "#ffffff" },
-    error: { main: "#ff5c7a" },
-    background: { default: "#0a0f1c", paper: "#0f1627" },
-    text: { primary: "#f4f6fb", secondary: "#9aa5bd" },
-    divider: "#24304a",
+    primary: { main: "#f5b82e", light: "#ffcb57", dark: "#d99c12", contrastText: "#1a1608" },
+    error: { main: "#ff6f59" },
+    background: {
+      default: "#141413",
+      paper: "#1e1d1b",
+      raised: "#2a2825", // comment bubbles
+      photo: "#0c0c0b", // empty space around a photo
+    },
+    text: { primary: "#f5f2ea", secondary: "#aca79b" },
+    divider: "#3a3732",
   },
   shape: { borderRadius: 12 },
   typography: {

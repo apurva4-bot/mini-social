@@ -93,7 +93,7 @@ export default function CreatePost({ onCreated }) {
             component="img"
             src={photo.preview}
             alt="Your chosen photo"
-            sx={{ display: "block", width: "100%", maxHeight: 320, objectFit: "contain", borderRadius: 3, bgcolor: "#060a14" }}
+            sx={{ display: "block", width: "100%", maxHeight: 320, objectFit: "contain", borderRadius: 3, bgcolor: "background.photo" }}
           />
           <IconButton
             aria-label="Remove photo"
