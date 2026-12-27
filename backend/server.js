@@ -10,7 +10,8 @@ const app = express();
 
 // Hosting services choose the port for us. On our own computer we use 5000.
 const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+// Remove extra spaces, line breaks or a last "/" that can slip in when pasting.
+const CLIENT_URL = (process.env.CLIENT_URL || "http://localhost:5173").trim().replace(/\/+$/, "");
 
 app.use(cors({ origin: CLIENT_URL })); // lets our website use this API from the browser
 app.use(express.json()); // lets Express read JSON sent by the frontend
